@@ -8,7 +8,10 @@ const path = require("path");
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = fs.readdirSync(inDir).find((n) => n.endsWith(".in"));
+const name = fs
+  .readdirSync(inDir)
+  .filter((n) => n.endsWith(".in"))
+  .sort()[0];
 const buf = fs.readFileSync(path.join(inDir, name));
 
 const counts = [];
